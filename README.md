@@ -47,24 +47,3 @@ src/
   index.css
 ```
 
-## Publish to GitHub
-
-1. Initialize git (if not already):
-  ```bash
-   git init
-  ```
-2. Stage and commit:
-  ```bash
-   git add .
-   git commit -m "Redesign UI with Tailwind CSS and improve UX"
-  ```
-3. Create a GitHub repository and push:
-  ```bash
-   git remote add origin <your-repo-url>
-   git branch -M main
-   git push -u origin main
-  ```
-
-## License
-
-MIT
