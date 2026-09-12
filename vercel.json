@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "node node_modules/react-scripts/scripts/build.js",
   "outputDirectory": "build",
   "rewrites": [
     {
