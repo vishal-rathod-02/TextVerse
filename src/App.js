@@ -4,32 +4,58 @@ import Navbar from './components/Navbar';
 import Textform from './components/Textform';
 import Alert from './components/Alert';
 import About from './components/About';
-import Contact from './components/Contact';
+import Terms from './components/Terms';
+import Privacy from './components/Privacy';
+import NotFound from './components/NotFound';
+import ErrorBoundary from './components/ErrorBoundary';
+import ShortcutsModal from './components/ShortcutsModal';
+import BrandLogo from './components/BrandLogo';
 
 import {
   BrowserRouter as Router,
   Routes,
   Route,
   Navigate,
-} from "react-router-dom";
+  Link,
+} from 'react-router-dom';
 
 function App() {
-  const [mode, setMode] = useState('light');
-  const [alert, setAlert] = useState(null);
+  const [mode, setMode] = useState(() => {
+    try {
+      const savedTheme = localStorage.getItem('textVerseTheme');
+      if (savedTheme) return savedTheme;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch (e) {
+      return 'dark';
+    }
+  });
 
-  const showAlert = (message, type) => {
+  const [alert, setAlert] = useState(null);
+  const [showShortcuts, setShowShortcuts] = useState(false);
+
+  const showAlert = (message, type = 'Success') => {
     setAlert({
       msg: message,
       type,
     });
     setTimeout(() => {
       setAlert(null);
-    }, 1800);
+    }, 2400);
   };
 
   useEffect(() => {
-    document.body.className =
-      mode === 'dark' ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-900';
+    try {
+      localStorage.setItem('textVerseTheme', mode);
+    } catch (e) {}
+
+    const root = document.documentElement;
+    if (mode === 'dark') {
+      root.classList.add('dark');
+      document.body.className = 'bg-ambient-dark text-slate-100 min-h-screen';
+    } else {
+      root.classList.remove('dark');
+      document.body.className = 'bg-ambient-light text-slate-900 min-h-screen';
+    }
   }, [mode]);
 
   const togglemode = () => {
@@ -44,34 +70,89 @@ function App() {
 
   return (
     <Router>
-      <div className="app-shell">
-        <Navbar title="TextVerse" mode={mode} togglemode={togglemode} />
-        <Alert alert={alert} mode={mode} />
-        <main className="mx-auto w-full max-w-6xl px-4 pb-12 pt-8 sm:px-6 lg:px-8">
-          <Routes>
-            <Route path="/" element={<Navigate to="/home" />} />
-            <Route path="/about" element={<About mode={mode} />} />
-            <Route path="/contact" element={<Contact mode={mode} />} />
-            <Route
-              path="/home"
-              element={
-                <Textform
-                  heading="Transform your text instantly"
-                  mode={mode}
-                  showalert={showAlert}
-                />
-              }
-            />
-            <Route
-              path="*"
-              element={
-                <div className="rounded-xl border border-dashed border-slate-400/70 p-10 text-center dark:border-slate-500">
-                  <h2 className="text-2xl font-semibold">404 - Page Not Found</h2>
-                </div>
-              }
-            />
-          </Routes>
+      <div className="relative min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white w-full max-w-full overflow-x-hidden">
+        {/* Sticky Header */}
+        <Navbar
+          mode={mode}
+          togglemode={togglemode}
+          onOpenShortcuts={() => setShowShortcuts(true)}
+        />
+
+        {/* Floating Toast Notification */}
+        <Alert alert={alert} onClose={() => setAlert(null)} mode={mode} />
+
+        {/* Keyboard Shortcuts Modal */}
+        <ShortcutsModal
+          isOpen={showShortcuts}
+          onClose={() => setShowShortcuts(false)}
+        />
+
+        {/* Main Content Area with Error Boundary */}
+        <main className="mx-auto w-full max-w-7xl flex-1 px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 min-w-0">
+          <ErrorBoundary>
+            <Routes>
+              <Route path="/" element={<Navigate to="/home" replace />} />
+              <Route path="/about" element={<About mode={mode} />} />
+              <Route path="/terms" element={<Terms />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route
+                path="/home"
+                element={
+                  <Textform
+                    heading="Text Transformation Studio"
+                    mode={mode}
+                    showalert={showAlert}
+                  />
+                }
+              />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </ErrorBoundary>
         </main>
+
+        {/* Graceful Footer */}
+        <footer className="mt-12 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/40 dark:bg-slate-950/40 backdrop-blur py-8">
+          <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:px-8 md:flex-row">
+            {/* Brand & Version Info */}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+              <BrandLogo size={26} showText={true} showTagline={false} />
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 dark:bg-indigo-400/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                v2.0 Pro
+              </span>
+              <span className="text-xs text-slate-400 dark:text-slate-500">
+                © {new Date().getFullYear()} • 100% Private & Client-Side
+              </span>
+            </div>
+
+            {/* Navigation & Legal Links */}
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+              <Link to="/home" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">
+                Editor
+              </Link>
+              <Link to="/about" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">
+                Guide & Features
+              </Link>
+              <Link to="/privacy" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">
+                Privacy Policy
+              </Link>
+              <Link to="/terms" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">
+                Terms of Service
+              </Link>
+              <button
+                onClick={() => setShowShortcuts(true)}
+                className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+              >
+                Shortcuts
+              </button>
+              <a
+                href="#text-workspace"
+                className="text-slate-400 hover:text-indigo-500 transition-colors"
+              >
+                ↑ Top
+              </a>
+            </div>
+          </div>
+        </footer>
       </div>
     </Router>
   );

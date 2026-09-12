@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background container with rounded corners -->
+  <rect width="128" height="128" rx="32" fill="url(#bgGrad)" stroke="#334155" stroke-width="2"/>
+
+  <!-- Subtle ambient inner glow -->
+  <circle cx="64" cy="64" r="44" fill="url(#brandGrad)" opacity="0.15" filter="url(#glow)" />
+
+  <!-- Monogram T & V Geometric Symbol -->
+  <!-- Top Bar of 'T' with subtle rounded edges -->
+  <path d="M 28 34 C 28 30 32 26 36 26 L 92 26 C 96 26 100 30 100 34 C 100 38 96 42 92 42 L 36 42 C 32 42 28 38 28 34 Z" fill="url(#accentGrad)"/>
+
+  <!-- Left arm of 'V' coming down from T-stem -->
+  <path d="M 56 42 L 64 96 L 72 42 Z" fill="url(#brandGrad)" opacity="0.3"/>
+  <path d="M 44 42 L 64 98 C 65.5 101.5 70.5 101.5 72 98 L 92 42 C 93.5 38 89.5 34 85 36 L 68 84 L 51 36 C 46.5 34 42.5 38 44 42 Z" fill="url(#brandGrad)" filter="url(#glow)"/>
+
+  <!-- Cosmic Sparkle / Verse Star -->
+  <path d="M 94 22 Q 94 30 102 30 Q 94 30 94 38 Q 94 30 86 30 Q 94 30 94 22 Z" fill="#38BDF8"/>
+</svg>
