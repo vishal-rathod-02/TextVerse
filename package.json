@@ -1,6 +1,6 @@
 {
-  "name": "text_utils",
-  "version": "0.1.0",
+  "name": "textverse",
+  "version": "2.0.0",
   "private": true,
   "dependencies": {
     "@testing-library/dom": "^10.4.0",
