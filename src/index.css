@@ -133,3 +133,17 @@
 .markdown-preview a {
   @apply text-cyan-600 dark:text-cyan-400 underline hover:text-cyan-500;
 }
+
+/* Mobile navbar menu polish */
+#mobile-nav-menu {
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mobile-nav-menu *,
+  #mobile-nav-menu {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
