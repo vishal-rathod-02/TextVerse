@@ -11,6 +11,10 @@
     <img src="https://img.shields.io/badge/Privacy-100%25_Client--Side-10B981?style=flat-square" alt="Privacy First" />
     <img src="https://img.shields.io/badge/License-MIT-purple?style=flat-square" alt="License" />
   </p>
+
+  <p>
+    <a href="https://textverse-app.vercel.app"><strong>🌐 Live Demo → text-verse-app.vercel.app</strong></a>
+  </p>
 </div>
 
 ---
@@ -166,3 +170,12 @@ npm test
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
+
+---
+
+## 👤 Author & Acknowledgements
+
+* **Developer**: [Vishal Rathod](https://github.com/vishal-rathod-02)
+* **LinkedIn**: [Vishal Rathod](https://www.linkedin.com/in/vishalrathod02)
+* **Portfolio**: [vishalrathod.tech](https://portfolio-vishal-rathod.vercel.app)
+* **Live App**: [task-nova-app.vercel.app](https://task-nova-app.vercel.app)
