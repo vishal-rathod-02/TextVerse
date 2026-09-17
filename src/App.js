@@ -73,6 +73,17 @@ function App() {
     }
   }, [mode]);
 
+  // Dismiss the boot splash once the app has mounted (min display so branding reads)
+  useEffect(() => {
+    const showTimer = setTimeout(() => {
+      const loader = document.getElementById('app-loader');
+      if (!loader) return;
+      loader.classList.add('app-loader-hide');
+      setTimeout(() => loader.remove(), 500);
+    }, 900);
+    return () => clearTimeout(showTimer);
+  }, []);
+
   const togglemode = () => {
     if (mode === 'light') {
       setMode('dark');

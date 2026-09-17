@@ -32,10 +32,192 @@
       rel="stylesheet"
     />
     <title>TextVerse - Modern Text Transformation & Utility Suite</title>
+    <style>
+      /* ---- TextVerse boot splash (paints before the JS bundle loads) ---- */
+      #app-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #070a12;
+        background-image:
+          radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.22) 0px, transparent 50%),
+          radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.18) 0px, transparent 50%),
+          radial-gradient(at 50% 100%, rgba(168, 85, 247, 0.15) 0px, transparent 50%);
+        transition: opacity 0.45s ease;
+      }
+      #app-loader.app-loader-light {
+        background-color: #f8fafc;
+        background-image:
+          radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+          radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.12) 0px, transparent 50%),
+          radial-gradient(at 50% 100%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
+      }
+      #app-loader.app-loader-hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .app-loader-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 24px;
+        animation: app-loader-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .app-loader-badge {
+        position: relative;
+        width: 84px;
+        height: 84px;
+        animation: app-loader-float 2.4s ease-in-out infinite;
+        filter: drop-shadow(0 0 28px rgba(99, 102, 241, 0.45));
+      }
+      .app-loader-badge svg {
+        width: 100%;
+        height: 100%;
+        border-radius: 24px;
+        overflow: hidden;
+      }
+      .app-loader-badge::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 24px;
+        background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+        background-size: 250% 100%;
+        animation: app-loader-sheen 1.8s linear infinite;
+        pointer-events: none;
+      }
+      .app-loader-title {
+        margin-top: 18px;
+        font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        background: linear-gradient(90deg, #818cf8, #c084fc, #22d3ee, #818cf8);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: app-loader-shimmer 2.5s linear infinite;
+      }
+      #app-loader.app-loader-light .app-loader-title {
+        background-image: linear-gradient(90deg, #4f46e5, #9333ea, #0891b2, #4f46e5);
+      }
+      .app-loader-tagline {
+        margin-top: 6px;
+        font-family: Inter, system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #64748b;
+      }
+      #app-loader:not(.app-loader-light) .app-loader-tagline {
+        color: #94a3b8;
+      }
+      .app-loader-bar {
+        margin-top: 22px;
+        width: 180px;
+        height: 4px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(148, 163, 184, 0.25);
+      }
+      .app-loader-bar span {
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #6366f1, #22d3ee);
+        animation: app-loader-slide 1.2s ease-in-out infinite;
+      }
+      .app-loader-dots {
+        margin-top: 14px;
+        display: flex;
+        gap: 6px;
+      }
+      .app-loader-dots i {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #22d3ee;
+        animation: app-loader-bounce 1s ease-in-out infinite;
+      }
+      .app-loader-dots i:nth-child(2) { animation-delay: 0.15s; background: #818cf8; }
+      .app-loader-dots i:nth-child(3) { animation-delay: 0.3s; background: #c084fc; }
+      @keyframes app-loader-rise {
+        from { opacity: 0; transform: translateY(14px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes app-loader-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
+      @keyframes app-loader-sheen {
+        from { background-position: 120% 0; }
+        to { background-position: -120% 0; }
+      }
+      @keyframes app-loader-shimmer {
+        to { background-position: 200% center; }
+      }
+      @keyframes app-loader-slide {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(280%); }
+      }
+      @keyframes app-loader-bounce {
+        0%, 100% { transform: translateY(0); opacity: 0.5; }
+        50% { transform: translateY(-6px); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .app-loader-inner, .app-loader-badge, .app-loader-badge::after,
+        .app-loader-title, .app-loader-bar span, .app-loader-dots i {
+          animation: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
+    <!-- Animated boot splash: visible while the app bundle loads (browser or installed PWA) -->
+    <div id="app-loader" role="status" aria-label="Loading TextVerse">
+      <div class="app-loader-inner">
+        <div class="app-loader-badge" aria-hidden="true">
+          <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="50%" stop-color="#6366F1" />
+                <stop offset="100%" stop-color="#A855F7" />
+              </linearGradient>
+              <linearGradient id="loaderAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#22D3EE" />
+                <stop offset="100%" stop-color="#818CF8" />
+              </linearGradient>
+            </defs>
+            <rect width="128" height="128" rx="32" fill="#0F172A" />
+            <path d="M 28 34 C 28 30 32 26 36 26 L 92 26 C 96 26 100 30 100 34 C 100 38 96 42 92 42 L 36 42 C 32 42 28 38 28 34 Z" fill="url(#loaderAccent)" />
+            <path d="M 44 42 L 64 98 C 65.5 101.5 70.5 101.5 72 98 L 92 42 C 93.5 38 89.5 34 85 36 L 68 84 L 51 36 C 46.5 34 42.5 38 44 42 Z" fill="url(#loaderGrad)" />
+          </svg>
+        </div>
+        <div class="app-loader-title">TextVerse</div>
+        <div class="app-loader-tagline">Smart Text Utility Suite</div>
+        <div class="app-loader-bar" aria-hidden="true"><span></span></div>
+        <div class="app-loader-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <script>
+      // Match splash theme to the user's saved theme before React boots (avoids a flash)
+      try {
+        var saved = localStorage.getItem('textVerseTheme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (!dark) document.getElementById('app-loader').classList.add('app-loader-light');
+      } catch (e) {}
+    </script>
     <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.
