@@ -17,7 +17,22 @@ import {
   Route,
   Navigate,
   Link,
+  useLocation,
 } from 'react-router-dom';
+
+// Reset scroll on route change + smooth back-to-top that works on every route
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+const scrollToTop = () => {
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+};
 
 function App() {
   const [mode, setMode] = useState(() => {
@@ -70,6 +85,7 @@ function App() {
 
   return (
     <Router>
+      <ScrollToTop />
       <div className="relative min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white w-full max-w-full overflow-x-hidden">
         {/* Sticky Header */}
         <Navbar
@@ -140,16 +156,18 @@ function App() {
               </Link>
               <button
                 onClick={() => setShowShortcuts(true)}
-                className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+                className="hidden sm:inline hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
               >
                 Shortcuts
               </button>
-              <a
-                href="#text-workspace"
+              <button
+                type="button"
+                onClick={scrollToTop}
                 className="text-slate-400 hover:text-indigo-500 transition-colors"
+                aria-label="Back to top"
               >
                 ↑ Top
-              </a>
+              </button>
             </div>
           </div>
         </footer>
