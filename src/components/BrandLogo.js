@@ -70,7 +70,7 @@ export default function BrandLogo({
             TextVerse
           </span>
           {showTagline && (
-            <span className="text-[9px] sm:text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400 leading-none mt-0.5 truncate hidden xs:inline-block sm:inline-block">
+            <span className="block text-[9px] sm:text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400 leading-none mt-0.5 truncate">
               Smart Text Utility Suite
             </span>
           )}
